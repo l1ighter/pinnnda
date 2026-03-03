@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>你的名字｜摄影作品集</title>
+    <meta name="description" content="你的摄影作品集：项目、系列与联系方式。" />
+
+    <!-- Open Graph (replace with your real info) -->
+    <meta property="og:title" content="你的名字｜摄影作品集" />
+    <meta property="og:description" content="项目、系列与联系方式" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/og-cover.jpg" />
+
+    <!-- Tailwind CDN (good for a simple static site) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'ui-sans-serif',
+                'system-ui',
+                '-apple-system',
+                'Segoe UI',
+                'Roboto',
+                'Helvetica Neue',
+                'Arial',
+                'Noto Sans',
+                'Apple Color Emoji',
+                'Segoe UI Emoji',
+              ],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Smooth scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Subtle grain */
+      .grain {
+        background-image:
+          radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+
+      /* Modal animation */
+      .modal-open {
+        overflow: hidden;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-zinc-900">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 border-b border-zinc-100 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a href="#top" class="flex items-center gap-2">
+          <div class="h-9 w-9 rounded-2xl bg-zinc-900"></div>
+          <div class="leading-tight">
+            <div class="text-sm font-semibold">你的名字</div>
+            <div class="text-xs text-zinc-500">Photography</div>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-6 md:flex">
+          <a class="text-sm text-zinc-600 hover:text-zinc-900" href="#work">作品</a>
+          <a class="text-sm text-zinc-600 hover:text-zinc-900" href="#projects">项目</a>
+          <a class="text-sm text-zinc-600 hover:text-zinc-900" href="#about">关于</a>
+          <a class="text-sm text-zinc-600 hover:text-zinc-900" href="#contact">联系</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="themeBtn"
+            class="rounded-xl border border-zinc-200 px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50"
+            type="button"
+            aria-label="切换深色模式"
+          >
+            深色
+          </button>
+          <button
+            id="menuBtn"
+            class="rounded-xl border border-zinc-200 px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50 md:hidden"
+            type="button"
+            aria-label="打开菜单"
+          >
+            菜单
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden border-t border-zinc-100 bg-white md:hidden">
+        <div class="mx-auto max-w-6xl px-4 py-3">
+          <div class="grid gap-2">
+            <a class="rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50" href="#work">作品</a>
+            <a class="rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50" href="#projects">项目</a>
+            <a class="rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50" href="#about">关于</a>
+            <a class="rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50" href="#contact">联系</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="grain">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-12 md:items-end md:py-20">
+        <div class="md:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-1 text-xs text-zinc-600">
+            <span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+            可接拍：人像 / 项目 / 画册
+          </div>
+          <h1 class="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
+            用影像记录情绪、空间与色彩。
+          </h1>
+          <p class="mt-4 max-w-xl text-sm leading-6 text-zinc-600 md:text-base">
+            这里是我的摄影作品集。你可以按系列浏览作品，也可以查看项目说明与拍摄服务。
+            你只需要把图片放进 <span class="font-mono text-xs">/images</span> 文件夹并更新下方的作品数据就能上线。
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#work"
+              class="rounded-2xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:opacity-90"
+            >
+              浏览作品
+            </a>
+            <a
+              href="#contact"
+              class="rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
+            >
+              预约拍摄
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-6 text-xs text-zinc-500">
+            <div>
+              <div class="text-zinc-900">领域</div>
+              <div>纪实 / 概念 / 视觉叙事</div>
+            </div>
+            <div>
+              <div class="text-zinc-900">城市</div>
+              <div>London / 远程合作</div>
+            </div>
+            <div>
+              <div class="text-zinc-900">交付</div>
+              <div>数字 / 输出 / 画册排版</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-semibold">精选系列</div>
+                <a href="#projects" class="text-xs text-zinc-500 hover:text-zinc-900">查看全部</a>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                  <div class="text-xs text-zinc-500">Series</div>
+                  <div class="mt-1 text-sm font-medium">Blue Spaces</div>
+                  <div class="mt-2 text-xs text-zinc-500">情绪修复与蓝色空间</div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                  <div class="text-xs text-zinc-500">Series</div>
+                  <div class="mt-1 text-sm font-medium">Color Therapy</div>
+                  <div class="mt-2 text-xs text-zinc-500">高饱和色彩与情绪</div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                  <div class="text-xs text-zinc-500">Service</div>
+                  <div class="mt-1 text-sm font-medium">Portrait</div>
+                  <div class="mt-2 text-xs text-zinc-500">自然光人像 / 环境人像</div>
+                </div>
+                <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-3">
+                  <div class="text-xs text-zinc-500">Service</div>
+                  <div class="mt-1 text-sm font-medium">Brand</div>
+                  <div class="mt-2 text-xs text-zinc-500">商业形象 / 产品内容</div>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-zinc-200 bg-zinc-50 p-4 text-xs text-zinc-600">
+              提示：把你的头像/封面图放到 <span class="font-mono">images/</span>，并在作品数据里替换路径。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" class="mx-auto max-w-6xl px-4 py-14">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight">作品</h2>
+          <p class="mt-2 max-w-2xl text-sm text-zinc-600">
+            点击图片可放大查看。你可以按类别筛选，也可以把每组作品当作一个“系列/项目”。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="filterBar" aria-label="作品筛选">
+          <!-- Buttons inserted by JS -->
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4" id="gallery" aria-live="polite"></div>
+
+      <div class="mt-10 rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+        <div class="text-sm font-semibold">如何替换成你的作品</div>
+        <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-600">
+          <li>把图片放进同目录下的 <span class="font-mono text-xs">images/</span> 文件夹（例如 <span class="font-mono text-xs">images/01.jpg</span>）。</li>
+          <li>在本页面底部的 <span class="font-mono text-xs">WORKS</span> 数组里改 <span class="font-mono text-xs">src</span>、<span class="font-mono text-xs">title</span>、<span class="font-mono text-xs">tags</span>。</li>
+          <li>如需更清晰：建议导出 2000–3000px 长边、JPEG 80–90 质量。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="border-t border-zinc-100 bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-14">
+        <h2 class="text-2xl font-semibold tracking-tight">项目</h2>
+        <p class="mt-2 max-w-2xl text-sm text-zinc-600">
+          每个项目写 3–6 句：主题、方法、地点、时间、你想让观众感受到什么、参考阅读/证据链。
+        </p>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+            <div class="text-xs text-zinc-500">Project 01</div>
+            <h3 class="mt-1 text-base font-semibold">Blue Spaces & Emotional Repair</h3>
+            <p class="mt-2 text-sm text-zinc-600">
+              聚焦“蓝色空间”（海、湖、河、雨、泳池等）与情绪修复体验：使用色彩、反射、节奏与人物关系
+              来表达恢复、呼吸与重新连接。
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">blue space</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">wellbeing</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">color</span>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+            <div class="text-xs text-zinc-500">Project 02</div>
+            <h3 class="mt-1 text-base font-semibold">Color Therapy</h3>
+            <p class="mt-2 text-sm text-zinc-600">
+              用高饱和色彩与强烈对比去呈现情绪起伏：把“颜色”当作叙事角色，构建从压抑到释放的路径。
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">high saturation</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">contrast</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">mood</span>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+            <div class="text-xs text-zinc-500">Project 03</div>
+            <h3 class="mt-1 text-base font-semibold">Portraits in Place</h3>
+            <p class="mt-2 text-sm text-zinc-600">
+              环境人像：让人物与空间产生叙事关系。适合艺术家、品牌、毕业作品与展览资料。
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">portrait</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">documentary</span>
+              <span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">story</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="border-t border-zinc-100 bg-zinc-50">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-12 md:items-start">
+        <div class="md:col-span-5">
+          <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
+            <div class="aspect-[4/5] w-full bg-zinc-100">
+              <!-- Replace with your portrait -->
+              <img
+                src="images/portrait.jpg"
+                alt="Portrait"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="p-5">
+              <div class="text-sm font-semibold">你的名字</div>
+              <div class="mt-1 text-xs text-zinc-500">Photographer · Visual storyteller</div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a class="rounded-xl border border-zinc-200 px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50" href="#contact">合作</a>
+                <a class="rounded-xl border border-zinc-200 px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50" href="images/cv.pdf" download>CV</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <h2 class="text-2xl font-semibold tracking-tight">关于我</h2>
+          <div class="mt-4 space-y-4 text-sm leading-7 text-zinc-700">
+            <p>
+              这里写一段 120–180 字的自我介绍：你关注什么、你如何拍、你为什么拍。
+              如果你强调“情绪修复”，建议把关键词写清楚：恢复、安抚、重建、连接、呼吸、节奏。
+            </p>
+            <p>
+              你也可以补充：你的器材/流程（例如：前期沟通 → 拍摄 → 初选 → 调色 → 交付），以及你希望合作方提供什么（地点、参考、时间段、预算）。
+            </p>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <div class="text-xs text-zinc-500">Focus</div>
+              <div class="mt-1 text-sm font-semibold">情绪与空间</div>
+              <div class="mt-2 text-sm text-zinc-600">用视觉证据串起感受与环境。</div>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <div class="text-xs text-zinc-500">Style</div>
+              <div class="mt-1 text-sm font-semibold">色彩叙事</div>
+              <div class="mt-2 text-sm text-zinc-600">高饱和/对比度作为情绪线索。</div>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
+              <div class="text-xs text-zinc-500">Output</div>
+              <div class="mt-1 text-sm font-semibold">展览与出版</div>
+              <div class="mt-2 text-sm text-zinc-600">作品集排版、展签、印刷沟通。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-zinc-100 bg-white">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <h2 class="text-2xl font-semibold tracking-tight">联系</h2>
+          <p class="mt-2 text-sm text-zinc-600">
+            推荐写清楚：需求（拍摄/合作/展览）、时间、地点、预算范围、参考风格。
+          </p>
+
+          <div class="mt-6 space-y-3 text-sm">
+            <div class="rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+              <div class="text-xs text-zinc-500">Email</div>
+              <a class="mt-1 block text-sm font-medium text-zinc-900 hover:underline" href="mailto:you@example.com">you@example.com</a>
+            </div>
+            <div class="rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+              <div class="text-xs text-zinc-500">Social</div>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <a class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50" href="#" target="_blank" rel="noreferrer">Instagram</a>
+                <a class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50" href="#" target="_blank" rel="noreferrer">Behance</a>
+                <a class="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50" href="#" target="_blank" rel="noreferrer">Xiaohongshu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <div class="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
+            <div class="text-sm font-semibold">快速询价表单（本地版本）</div>
+            <p class="mt-2 text-sm text-zinc-600">
+              这是一个“本地生成邮件”的表单，不需要后端。提交会打开你的邮件客户端。
+            </p>
+
+            <form id="contactForm" class="mt-6 grid gap-4">
+              <div class="grid gap-2 md:grid-cols-2">
+                <label class="grid gap-1">
+                  <span class="text-xs text-zinc-600">你的称呼</span>
+                  <input
+                    class="rounded-2xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-200"
+                    name="name"
+                    placeholder="例如：王同学"
+                    required
+                  />
+                </label>
+
+                <label class="grid gap-1">
+                  <span class="text-xs text-zinc-600">联系方式</span>
+                  <input
+                    class="rounded-2xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-200"
+                    name="contact"
+                    placeholder="邮箱或微信"
+                    required
+                  />
+                </label>
+              </div>
+
+              <div class="grid gap-2 md:grid-cols-2">
+                <label class="grid gap-1">
+                  <span class="text-xs text-zinc-600">类型</span>
+                  <select
+                    class="rounded-2xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-200"
+                    name="type"
+                  >
+                    <option>项目合作</option>
+                    <option>人像拍摄</option>
+                    <option>品牌内容</option>
+                    <option>展览/出版</option>
+                    <option>其它</option>
+                  </select>
+                </label>
+
+                <label class="grid gap-1">
+                  <span class="text-xs text-zinc-600">时间/地点</span>
+                  <input
+                    class="rounded-2xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-200"
+                    name="timeplace"
+                    placeholder="例如：4月｜伦敦"
+                  />
+                </label>
+              </div>
+
+              <label class="grid gap-1">
+                <span class="text-xs text-zinc-600">需求说明</span>
+                <textarea
+                  class="min-h-[140px] rounded-2xl border border-zinc-200 px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-zinc-200"
+                  name="message"
+                  placeholder="请写：目的、参考风格、数量、预算范围、交付方式…"
+                  required
+                ></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-zinc-500">
+                  想要“真正在线提交”的表单：可以用 Formspree / Netlify Forms / 自己的后端。
+                </div>
+                <button
+                  class="rounded-2xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:opacity-90"
+                  type="submit"
+                >
+                  生成邮件
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-100 bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 md:flex-row md:items-center md:justify-between">
+        <div class="text-xs text-zinc-500">© <span id="year"></span> 你的名字. All rights reserved.</div>
+        <div class="text-xs text-zinc-500">
+          <a class="hover:text-zinc-900" href="#top">回到顶部</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox modal -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="图片预览"
+    >
+      <div class="w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+        <div class="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
+          <div>
+            <div id="lightboxTitle" class="text-sm font-semibold">Title</div>
+            <div id="lightboxMeta" class="text-xs text-zinc-500">Meta</div>
+          </div>
+          <button
+            id="closeLightbox"
+            class="rounded-xl border border-zinc-200 px-3 py-2 text-xs text-zinc-700 hover:bg-zinc-50"
+            type="button"
+          >
+            关闭
+          </button>
+        </div>
+        <div class="bg-zinc-900">
+          <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-full object-contain" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =========================
+      // 1) Replace WORKS with your own
+      // Put images in /images and use relative paths like "images/01.jpg"
+      // =========================
+      const WORKS = [
+        {
+          id: 'w1',
+          src: 'images/01.jpg',
+          title: 'Blue Spaces 01',
+          year: '2025',
+          tags: ['Blue Space', 'Emotion'],
+          category: 'Blue Space',
+        },
+        {
+          id: 'w2',
+          src: 'images/02.jpg',
+          title: 'Blue Spaces 02',
+          year: '2025',
+          tags: ['Blue Space', 'Reflection'],
+          category: 'Blue Space',
+        },
+        {
+          id: 'w3',
+          src: 'images/03.jpg',
+          title: 'Color Therapy 01',
+          year: '2026',
+          tags: ['Color', 'Contrast'],
+          category: 'Color',
+        },
+        {
+          id: 'w4',
+          src: 'images/04.jpg',
+          title: 'Color Therapy 02',
+          year: '2026',
+          tags: ['Color', 'High Saturation'],
+          category: 'Color',
+        },
+        {
+          id: 'w5',
+          src: 'images/05.jpg',
+          title: 'Portrait in Place 01',
+          year: '2024',
+          tags: ['Portrait', 'Place'],
+          category: 'Portrait',
+        },
+        {
+          id: 'w6',
+          src: 'images/06.jpg',
+          title: 'Portrait in Place 02',
+          year: '2024',
+          tags: ['Portrait', 'Story'],
+          category: 'Portrait',
+        },
+      ];
+
+      const CATEGORIES = ['全部', ...Array.from(new Set(WORKS.map((w) => w.category)))];
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const state = {
+        category: '全部',
+        dark: false,
+      };
+
+      function setDarkMode(on) {
+        state.dark = on;
+        if (on) {
+          document.documentElement.classList.add('dark');
+          document.body.className =
+            'bg-zinc-950 text-zinc-100 dark';
+          // update key surfaces
+          $$('header').forEach((el) => {
+            el.classList.add('bg-zinc-950/80');
+            el.classList.remove('bg-white/80');
+            el.classList.add('border-zinc-800');
+            el.classList.remove('border-zinc-100');
+          });
+          // swap common colors
+          document.querySelectorAll('[class*="border-zinc-200"]').forEach((el) => {
+            el.classList.add('dark:border-zinc-800');
+          });
+          $('#themeBtn').textContent = '浅色';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.body.className = 'bg-white text-zinc-900';
+          $$('header').forEach((el) => {
+            el.classList.remove('bg-zinc-950/80');
+            el.classList.add('bg-white/80');
+            el.classList.remove('border-zinc-800');
+            el.classList.add('border-zinc-100');
+          });
+          $('#themeBtn').textContent = '深色';
+        }
+      }
+
+      function renderFilters() {
+        const bar = $('#filterBar');
+        bar.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-xs text-zinc-700 hover:bg-zinc-50';
+          btn.textContent = cat;
+          btn.dataset.cat = cat;
+          if (cat === state.category) {
+            btn.className =
+              'rounded-2xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white';
+          }
+          btn.addEventListener('click', () => {
+            state.category = cat;
+            renderFilters();
+            renderGallery();
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function filteredWorks() {
+        if (state.category === '全部') return WORKS;
+        return WORKS.filter((w) => w.category === state.category);
+      }
+
+      function renderGallery() {
+        const gallery = $('#gallery');
+        const items = filteredWorks();
+        gallery.innerHTML = '';
+
+        if (items.length === 0) {
+          gallery.innerHTML =
+            '<div class="col-span-full rounded-3xl border border-zinc-200 bg-zinc-50 p-6 text-sm text-zinc-600">暂无作品。请更新 WORKS 数据。</div>';
+          return;
+        }
+
+        items.forEach((w) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className =
+            'group overflow-hidden rounded-3xl border border-zinc-200 bg-white text-left shadow-sm hover:shadow-md';
+          card.innerHTML = `
+            <div class="aspect-[4/3] w-full bg-zinc-100">
+              <img src="${w.src}" alt="${escapeHtml(w.title)}" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-sm font-semibold">${escapeHtml(w.title)}</div>
+                  <div class="mt-1 text-xs text-zinc-500">${escapeHtml(w.year)} · ${escapeHtml(w.category)}</div>
+                </div>
+                <div class="text-xs text-zinc-500">↗</div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                ${w.tags
+                  .slice(0, 3)
+                  .map(
+                    (t) =>
+                      `<span class="rounded-full border border-zinc-200 px-3 py-1 text-[11px] text-zinc-600">${escapeHtml(t)}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openLightbox(w));
+          gallery.appendChild(card);
+        });
+      }
+
+      // Lightbox
+      function openLightbox(w) {
+        const lb = $('#lightbox');
+        $('#lightboxImg').src = w.src;
+        $('#lightboxImg').alt = w.title;
+        $('#lightboxTitle').textContent = w.title;
+        $('#lightboxMeta').textContent = `${w.year} · ${w.category} · ${w.tags.join(' / ')}`;
+
+        lb.classList.remove('hidden');
+        lb.classList.add('flex');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeLightbox() {
+        const lb = $('#lightbox');
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+        document.body.classList.remove('modal-open');
+        $('#lightboxImg').src = '';
+      }
+
+      $('#closeLightbox').addEventListener('click', closeLightbox);
+      $('#lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Mobile menu
+      $('#menuBtn').addEventListener('click', () => {
+        $('#mobileMenu').classList.toggle('hidden');
+      });
+      $$('#mobileMenu a').forEach((a) => {
+        a.addEventListener('click', () => $('#mobileMenu').classList.add('hidden'));
+      });
+
+      // Theme
+      $('#themeBtn').addEventListener('click', () => setDarkMode(!state.dark));
+
+      // Contact form -> mailto
+      $('#contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const name = data.get('name');
+        const contact = data.get('contact');
+        const type = data.get('type');
+        const timeplace = data.get('timeplace');
+        const message = data.get('message');
+
+        const subject = encodeURIComponent(`[摄影合作] ${type}｜${name}`);
+        const body = encodeURIComponent(
+          `称呼：${name}\n联系方式：${contact}\n类型：${type}\n时间/地点：${timeplace || '-'}\n\n需求说明：\n${message}`
+        );
+
+        const to = 'you@example.com'; // TODO: replace
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      });
+
+      // Helpers
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;');
+      }
+
+      // Init
+      $('#year').textContent = String(new Date().getFullYear());
+      renderFilters();
+      renderGallery();
+
+      // Optional: start in dark mode based on system
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) setDarkMode(true);
+    </script>
+  </body>
+</html>
